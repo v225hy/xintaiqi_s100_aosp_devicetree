@@ -1,0 +1,187 @@
+import /vendor/etc/init/hw/init.common.rc
+
+on init
+   start watchdogd
+
+on post-fs-data
+#    setprop fpga.target.enable 1
+    setprop debug.delaytime.min 10
+    setprop debug.delaytime.mid 100
+    setprop debug.delaytime.max 1000
+    setprop debug.android_watchdog.disable 1
+
+on post-fs
+    insmod /vendor/lib/modules/cyttsp5_i2c_ts.ko
+
+#modify permission for voicetrigger dev
+    chown system  audio /dev/rt5512
+    chmod 660     /dev/rt5512
+	
+#add for hxd019
+    chown system  /dev/ctrl
+    chmod 777     /dev/ctrl
+    chown system  /sys/class/ctrl/ctrl/hxdenable
+    chmod 0777    /sys/class/ctrl/ctrl/hxdenable
+
+
+#add for silead fingerprint
+    chmod 660 /dev/silead_fp
+    chown system system /dev/silead_fp
+
+   chmod 777 /dev/spidev2.0
+   chown system system /dev/spidev2.0
+   
+#add for ma_fingerprint
+   chown system system /dev/madev0
+   chmod 0666          /dev/madev0
+   
+#add for fingertech fingerprint
+	chown system system /dev/fpsdev0
+	chmod 0666 /dev/fpsdev0
+
+#dw sensor
+	chmod 777    /dev/qmax981
+	chown system /sys/class/xr-gsensor/device/gsensor
+	chmod 0777 /sys/class/xr-gsensor/device/gsensor
+	chown system /sys/class/xr-gsensor/device/delay_acc
+	chmod 0777 /sys/class/xr-gsensor/device/delay_acc
+	chown system /sys/class/xr-gsensor/device/gsensorname
+	chmod 0777 /sys/class/xr-gsensor/device/gsensorname
+	chown system /sys/class/xr-gsensor/device/irq1enable
+	chmod 0777 /sys/class/xr-gsensor/device/irq1enable
+	chown system /sys/class/xr-gsensor/device/scsensor
+	chmod 0777 /sys/class/xr-gsensor/device/scsensor
+	chown system  /sys/class/xr-gsensor/device/direction_remap
+	chmod 0777 /sys/class/xr-gsensor/device/direction_remap
+
+	chown system /sys/class/bd1662/device/hrtest
+	chmod 0777 /sys/class/bd1662/device/hrtest
+	chown system /sys/class/bd1662/device/hrenable
+	chmod 0777 /sys/class/bd1662/device/hrenable
+
+	chown system /sys/class/bd1688/device/hrtest
+	chmod 0777 /sys/class/bd1688/device/hrtest
+	chown system /sys/class/bd1688/device/hrenable
+	chmod 0777 /sys/class/bd1688/device/hrenable
+
+	chown system /sys/class/temperature/device/ev_value
+	chmod 0777 /sys/class/temperature/device/ev_value
+	chown system /sys/class/temperature/device/ev_test
+	chmod 0777 /sys/class/temperature/device/ev_test
+
+	chown system /sys/class/fhr4/device/hrtest
+	chmod 0777 /sys/class/fhr4/device/hrtest
+	chown system /sys/class/fhr4/device/hrenable
+	chmod 0777 /sys/class/fhr4/device/hrenable
+
+	chown system /sys/class/hrs3300/hrs3300/enable
+	chmod 0777 /sys/class/hrs3300/hrs3300/enable
+
+	chown system /sys/class/misc/pixart_ppg/enable
+	chmod 0777 /sys/class/misc/pixart_ppg/enable
+
+	chown system /sys/class/hrdrv/hx3605_heartrate/heartrate
+	chmod 0777 /sys/class/hrdrv/hx3605_heartrate/heartrate
+	chown system /sys/class/hrdrv/hx3605_heartrate/spo2
+	chmod 0777 /sys/class/hrdrv/hx3605_heartrate/spo2
+	chown system /sys/class/hrdrv/hx3605_heartrate/blood
+	chmod 0777 /sys/class/hrdrv/hx3605_heartrate/blood
+	chown system  /sys/class/hrdrv/hx3605_heartrate/blood_sugar
+	chmod 0777 /sys/class/hrdrv/hx3605_heartrate/blood_sugar
+	chown system  /sys/class/hrdrv/hx3605_heartrate/factory_test
+	chmod 0777 /sys/class/hrdrv/hx3605_heartrate/factory_test
+
+	chown system /sys/class/hrdrv/hx3605_heartrate/heartrate
+	chmod 0777   /sys/class/hrdrv/hx3605_heartrate/heartrate
+	chown system /sys/class/hrdrv/hx3605_heartrate/factory_test
+	chmod 0777   /sys/class/hrdrv/hx3605_heartrate/factory_test
+	chown system  sys/class/hrdrv/hx3605_heartrate/up
+	chmod 0777 sys/class/hrdrv/hx3605_heartrate/up
+	chown system  /sys/class/hrdrv/hx3605_heartrate/down
+	chmod 0777 /sys/class/hrdrv/hx3605_heartrate/down
+	chown system  sys/class/hrdrv/hx3605_heartrate/blood
+	chmod 0777 sys/class/hrdrv/hx3605_heartrate/blood
+	chown system  sys/class/hrdrv/hx3605_heartrate/spo2_enable
+	chmod 0777 sys/class/hrdrv/hx3605_heartrate/spo2_enable
+
+	chown system  sys/class/hrdrv/hx3918_heartrate/hrs_enable
+	chmod 0777 sys/class/hrdrv/hx3918_heartrate/hrs_enable
+	chown system  sys/class/hrdrv/hx3918_heartrate/spo2_enable
+	chmod 0777 sys/class/hrdrv/hx3918_heartrate/spo2_enable
+	chown system  sys/class/hrdrv/hx3918_heartrate/blood_enable
+	chmod 0777 sys/class/hrdrv/hx3918_heartrate/blood_enable
+	chown system /sys/class/hrdrv/hx3918_heartrate/factory_test
+	chmod 0777 /sys/class/hrdrv/hx3918_heartrate/factory_test
+
+	chown system  input /sys/class/mot600/device/readid
+	chmod 660 /sys/class/mot600/device/readid
+	chown system  input /sys/class/mot600/device/mottest
+	chmod 660 /sys/class/mot600/device/mottest
+
+	chmod 777 /dev/gh_tools
+	chown system  input /dev/gh_tools
+
+	chown system /sys/class/dw-mag/device/magenable
+	chmod 0777 /sys/class/dw-mag/device/magenable
+
+	chown system /sys/class/dw-mag/device/magdelay
+	chmod 0777 /sys/class/dw-mag/device/magdelay
+
+	chown system /sys/class/xr-magsensor/device/magsensor
+	chmod 0777 /sys/class/xr-magsensor/device/magsensor
+
+	chown system  /sys/class/cam_layout/device/cam_layout
+	chmod 0777 /sys/class/cam_layout/device/cam_layout
+
+	chown system  /sys/hall_irq/hall
+	chmod 0777 /sys/hall_irq/hall
+
+	chown system  /sys/class/hall_n2/device/hall
+	chmod 0777 /sys/class/hall_n2/device/hall
+
+	chown system  /dev/och1970
+	chmod 777    /dev/och1970
+
+	chown system  /sys/class/tct1003/device/enable
+	chmod 0777 /sys/class/tct1003/device/enable
+	
+	chown system  /sys/flashlight/torch_led
+	chmod 0777 /sys/flashlight/torch_led
+
+	chown system  /sys/class/och1970/device/och1970
+	chmod 0777 /sys/class/och1970/device/och1970
+	chown system  /sys/class/och1970/device/enable
+	chmod 0777 /sys/class/och1970/device/enable
+	
+	chown system  input /sys/class/aip2520r/device/pressure
+	chmod 0777 /sys/class/aip2520r/device/pressure
+	chown system  input /sys/class/aip2520r/device/temp
+	chmod 0777 /sys/class/aip2520r/device/temp
+	
+	chown system  /sys/class/eta6947/device/eta6947_info
+	chmod 0777  /sys/class/eta6947/device/eta6947_info
+
+	chown system  /sys/class/dw-tp/device/hyn_gesture_mode
+	chmod 0777  /sys/class/dw-tp/device/hyn_gesture_mode
+	chown system  /sys/class/dw-tp/device/hyn_gesture_2click
+	chmod 0777  /sys/class/dw-tp/device/hyn_gesture_2click
+	chown system  /sys/class/dw-tp/device/tpname
+	chmod 0777  /sys/class/dw-tp/device/tpname
+
+#dw sensor
+
+on property:sys.boot_completed=1
+    # vblank offdelay parameters
+    write /sys/module/drm/parameters/vblankoffdelay 50
+
+on boot
+
+# block I/O vm.dirty parameters
+    write /proc/sys/vm/dirty_background_bytes 4194304
+    write /proc/sys/vm/dirty_bytes  52428800
+
+# Set watchdog timer to 30 seconds and pet it every 10 seconds to get a 20 second margin
+service watchdogd /sbin/watchdogd 10 30
+	class core
+	oneshot
+	seclabel u:r:watchdogd:s0
