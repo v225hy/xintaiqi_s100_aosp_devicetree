@@ -1,0 +1,37 @@
+
+
+
+一、功能：计算ddr_loading数据
+
+二、用法
+连接adb切换root进入shell
+adb root
+adb remount
+adb shell
+./vendor/bin/power/ddr/loading/ddr_loading -t 60
+-t 测试时间(默认测试60s)以s为单位
+
+三、示例
+ums312_1h10:/vendor/bin/power/ddr/loading # ./ddr_loading -t 5
+./ddr_loading -t 5
+accummulate_time is 5(s)
+time_use is 14336.46ms
+256:    0.00%
+384:    16.36%
+512:    5.64%
+622:    0.00%
+768:    30.60%
+933:    47.40%
+1200:   0.00%
+unit:10ms
+theory_bw = 2048000     3072000 4096000 4976000 6144000 7464000 9600000
+overflow  = 716800 1075200 1433600 1741600 2150400 4294967295 4294967295
+underflow = 0 616800 975200 1333600 1333600 2050400 0
+
+
+
+
+
+
+
+

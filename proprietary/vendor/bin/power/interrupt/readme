@@ -1,0 +1,79 @@
+
+
+
+一、功能
+统计一段时间内CPU上发生的中断数
+
+二、用法
+正常连接adb进入shell
+./vendor/bin/power/interrupt/interrupts  -t 测试时间(默认10s)
+
+三、示例
+
+ ums312_1h10:/vendor/bin/power/interrupt # ./interrupt
+./interrupt
+accumulate_time is 10
+        CPU0           CPU1           CPU2           CPU3                TOTAL
+   4:   2608           3027           2526           4356                12517  GICv3           30      Level           arch_timer
+    7:  1119           0              0              0                    1119  GICv3           92      Level           pvrsrvkm
+   31:  531            0              0              0                     531  GICv3           43      Level           70300000.i2c
+   32:  28             0              0              0                      28  GICv3           44      Level           70400000.i2c
+   33:  340            0              0              0                     340  GICv3           46      Level           70600000.i2c
+   35:  5482           0              0              0                    5482  GICv3           42      Level           mmc0
+   37:  18810          0              0              0                   18810  GICv3           52      Level           mmc2
+   39:  1260           0              0              0                    1260  GICv3           59      Level           DISPC
+   40:  132            0              0              0                     132  GICv3           58      Level           GSP0
+   43:  1              0              0              0                       1  GICv3           66      Level           VSP
+   48:  362            0              0              0                     362  GICv3           115     Level           sprd-mailbox_target
+   52:  3              0              0              0                       3  GICv3           101     Level           musb-hdrc.0.auto
+   61:  2              0              0              0                       2  GICv3           205     Level           spi4.0
+   62:  2              0              0              0                       2  spi4.0          4       Level           sc27xx-eic
+   75:  30             0              0              0                      30  sprd-gpio       96      Level           pub_int_isr
+   76:  2              0              0              0                       2  sc27xx-eic      1       Edge            Power Key
+   79:  88             0              0              0                      88  sprd-gpio       144   Edge              adaptive_ts-irq
+ IPI0:  5706           7864           7683           25699               46952  Rescheduling interrupts
+ IPI1:  127            53             95             30                    305  Function call interrupts
+ IPI5:  349            284            158            347                  1138  IRQ work interrupts
+
+s9863a1h10:/vendor/bin/power/interrupt $ ./interrupts -t 10
+./interrupts -t 10
+accumulate_time is 10
+        CPU0           CPU1           CPU2           CPU3           CPU4           CPU5           CPU6           CPU7                TOTAL
+   1:   39             25             108            0              0              0              0              0                     172      GICv3           59      Level           r4p0_bcevt_timer
+    2:  60             26             111            0              0              0              0              0                     197      GICv3           30      Edge            arch_timer
+    9:  9              0              0              0              0              0              0              0                       9      GICv3           47      Level           70900000.i2c
+   54:  2              0              0              0              0              0              0              0                       2      GICv3           101     Level           sprd-mailbox_target
+   57:  1              0              0              0              0              0              0              0                       1      GICv3           70      Level           spi5.0
+   58:  1              0              0              0              0              0              0              0                       1      spi5.0          7       Edge            chg_timer
+ IPI3:  0              1              1              0              0              0              0              0                       2      Timer broadcast interrupts
+
+结果说明
+accumulate_time is 10
+              CPU0       CPU1[boot]     TOTAL
+  16:          838           38670        838   GIC             60      Level           r4p0_bcevt_timer
+   17:        1027           36284       1027   GIC             30      Edge            arch_timer
+   24:         430               0        430   GIC             44      Level           70600000.i2c
+   25:         128               0        128   GIC             45      Level           70700000.i2c
+   28:           1               0          1   GIC             87      Level           musb-hdrc.0.auto
+   29:          69               0         69   GIC             92      Level           mmc0
+   32:         836               0        836   GIC             78      Level           DISPC
+   39:         802               0        802   GIC             71      Level           60000000.gpu, 60000000.gpu, 60000000.gpu
+   48:           3               0          3   GIC             101     Level           sprd-mailbox_target
+   54:           3               0          3   GIC             70      Level           spi5.0
+   55:           1               8          1   spi5.0          6       Edge            chg_timer
+   57:           2               3          2   spi5.0          4       Edge            403c0000.spi:pmic@0:gpio-controller@280
+   71:           2               2          2   irq-pmic-eic    1       Level           Power Key
+   72:          33               0         33   irq-ap-gpio     64      Edge            adaptive_ts-irq
+ IPI1:          87            4012         87   Timer broadcast interrupts
+ IPI2:        4512          245168       4512   Rescheduling interrupts
+ IPI4:         430            8312        430   Single function call interrupts
+
+结果说明:
+TOTAL表示测试时间内能够统计出的发生在所有CPU上的中断总数
+对于测试过程中存在插拔核的情况的CPU,以CPUx[boot]格式显示，统计的中断数为开机到采样点的中断数
+不能视为测试时间内发生的中断数，TOTAL中也将不包含该数据
+
+
+
+
+

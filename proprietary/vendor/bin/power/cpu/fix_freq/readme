@@ -1,0 +1,30 @@
+
+
+
+
+一、功能:固定cpu的频率
+
+二、用法:
+连接adb进入切换root账户进入shell
+adb root
+adb remount
+adb shell
+./vendor/bin/power/cpu/fix_freq/fix_cpu_freq
+根据提示选择需要固定的freq
+
+三、示例:
+ums312_1h10:/vendor/bin/power/cpu/fix_freq # ./fix_cpu_freq
+./fix_cpu_freq
+lit core
+614400  768000  962000  1144000 1228800 1482000 1536000 1716000 1820000
+input fix freq
+962000
+962000
+cur_freq:962000
+
+
+
+
+
+
+

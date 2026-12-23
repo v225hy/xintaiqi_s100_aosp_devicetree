@@ -1,0 +1,30 @@
+
+
+
+一、功能
+统计一段时间内CPU平均使用率前N的进程
+
+二、用法
+正常连接adb进入shell
+./vendor/bin/power/tops/tops -t 10 -n 10
+-t 后面接的是测试时长(默认是10s)以s为单位
+-n 后面接的是显示的CPU平均使用率前N的进程(默认是前10的进程)
+
+三、示例
+ums312_1h10:/vendor/bin/power/tops # ./tops -t 10 -n 10
+./tops -t 10 -n 10
+%[CPU]  ARGS
+15.8    top -n 1 -d 3
+ 13.7   surfaceflinger
+ 13.7   com.android.lau+
+ 6.9    android.hardwar+
+ 3.4    com.android.sys+
+ 3.4    [kworker/u8:3]
+ 3.4    [kworker/u8:4]
+ 3.3    sgm.cpu_memory +
+ 0.0    [kworker/0:0]
+ 0.0    [kworker/u8:2]
+
+
+
+

@@ -1,0 +1,29 @@
+
+一、功能：抓取ddr带宽数据
+
+二、用法
+连接adb切换root进入shell
+adb root
+adb remount
+./vendor/bin/power/ddr/bm/tool/ddr_bm -t 240
+-t   后面接的是测试时间(默认240s)以s为单位
+统计结束将在目录/data/local/tmp 下生成ddr_bm.csv的文件
+
+三、示例
+
+ums312_1h10:/vendor/bin/power/ddr/bm/tool # ./ddr_bm -t 10
+./ddr_bm -t 10
+accummulate_time is 10(s)
+start set_ddr_mode
+ums312_1h10:/vendor/bin/power/ddr/bm # ls
+ls
+sharkl5_ddr_bm.csv tool
+N:\>adb pull /data/local/tmp/ddr_bm.csv D:\test
+2570 KB/s (105285 bytes in 0.040s)
+
+四、备注
+每次抓取带宽之前，必须重启手机
+
+
+
+

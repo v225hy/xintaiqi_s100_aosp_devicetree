@@ -1,0 +1,52 @@
+
+
+
+一、功能
+抓取cpu loading数据
+
+二、使用方法
+
+2.1userdebug版本
+连接adb切换root进入shell
+adb root
+adb remount
+adb shell
+./vendor/bin/power/cpu/loading/cpu_loading -t 60
+-t 测试时间(默认为60s)以s为单位
+
+2.2user版本
+adb shell
+./vendor/bin/power/cpu/loading/cpu_loading -t 60
+-t 测试时间(默认为60s)以s为单位
+
+三、示例
+ums312_1h10:/vendor/bin/power/cpu/loading # ./cpu_loading -t 10
+./cpu_loading -t 10
+testing 10s
+
+cpuN    614400  768000  962000  1144000 1228800 1482000 1536000 1716000 1820000 online  idle
+cpu0    13.76%  3.77%   4.05%   24.48%  0.00%   0.00%   0.00%   0.00%   0.00%   46.05%  53.95%
+cpu1    13.67%  3.75%   4.02%   24.32%  0.00%   0.00%   0.00%   0.00%   0.00%   45.75%  54.25%
+cpu2    11.58%  3.18%   3.41%   20.60%  0.00%   0.00%   0.00%   0.00%   0.00%   38.76%  61.24%
+
+Freq    29.87%  8.19%   8.79%   53.15%  0.00%   0.00%   0.00%   0.00%   0.00%
+sum:    1226055.56kHZ
+
+cpuN    1228800 1482000 1536000 1742000 1872000 2028000 online  idle
+cpu3    19.00%  0.53%   0.11%   0.22%   0.17%   8.06%   28.10%  71.90%
+
+Freq    67.60%  1.90%   0.40%   0.80%   0.60%   28.70%
+sum:    413681.12kHZ
+
+sum_total:      1639736.68KHZ
+
+
+
+
+
+
+
+
+
+
+

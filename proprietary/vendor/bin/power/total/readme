@@ -1,0 +1,47 @@
+
+
+
+一、功能
+获取所有扫描数据
+
+二、用法
+正常连接adb进入shell
+sh /vendor/bin/power/total/tool/total.sh > /vendor/bin/power/total/total.txt
+扫描结束将在/vendor/bin/power/total目录下，生成total_data.txt的结果文件
+
+三、示例
+N:\>adb root
+restarting adbd as root
+N:\>adb remount
+remount succeeded
+N:\>adb shell
+ums312_1h10:/ # cd vendor/bin/power
+cd vendor/bin/power
+ums312_1h10:/vendor/bin/power # ls
+ls
+backlight cpu ddr frame gpu interrupt loadings paras tops total
+ums312_1h10:/vendor/bin/power # cd total
+cd total
+ums312_1h10:/vendor/bin/power/total # ls
+ls
+readme tool
+ums312_1h10:/vendor/bin/power/total # sh tool/total.sh > /data/local/tmp/total.txt
+sh tool/total.sh > /data/local/tmp/total.txt
+
+s9863a1h10:/vendor/bin/power/total# ls
+ls
+readme tool
+s9863a1h10:/vendor/bin/power/total# sh tool/total.sh > /data/local/tmp/total.txt
+sh tool/total.sh > /data/local/tmp/total.txt
+s9863a1h10:/data/local/tmp # ls
+ls
+total.txt
+s9863a1h10:/data/local/tmp # exit
+exit
+
+C:\Users\username>adb pull /data/local/tmp/total.txt D:\
+
+四、备注
+
+
+

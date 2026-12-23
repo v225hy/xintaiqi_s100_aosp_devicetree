@@ -1,0 +1,121 @@
+
+
+
+一、功能
+获取功耗相关参数
+
+二、用法
+正常连接adb进入shell
+./vendor/bin/power/paras/tool/paras > /vendor/bin/power/paras/tool/para.txt
+扫描结束将在/vendor/bin/power/paras生成para.txt的结果文件
+
+三、示例
+s9863a1h10:/vendor/bin/power/paras # ls
+ls
+readme tool
+s9863a1h10:/vendor/bin/power/paras # ./tool/paras > para.txt
+./tool/paras > para.txt
+s9863a1h10:/vendor/bin/power/paras # ls
+ls
+para.txt readme tool
+s9863a1h10:/vendor/bin/power/paras # exit
+exit
+C:\Users\username>adb pull /vendor/bin/power/paras/para.txt
+
+或者直接运行./paras
+ums312_1h10:/vendor/bin/power/paras/tool # ./paras
+./paras
+
+**************************  GPU  *****************************
+gpu_avalible_freq       384000000       512000000       614400000       768000000       800000000
+
+**************************  DDR  *****************************
+ddr_freq:       256     384     512     622     768     933     1200
+theory_bw       2048000 3072000 4096000 4976000 6144000 7464000 9600000
+overflow        716800  1075200 1433600 1741600 2150400 -1      -1
+underflow       0       616800  975200  1333600 1333600 2050400 0
+
+**************************thermal*****************************
+/sys/class/thermal/thermal_zone0: 15435
+/sys/class/thermal/thermal_zone1: 17110
+/sys/class/thermal/thermal_zone3: 18110
+
+**************************  CPU  *****************************
+lit core:
+/* kHz  uV */
+614400  we do not find correct path for GPU info
+%[CPU]  ARGS
+16.4    top -n 1 -d 3
+ 6.6    ylog
+ 6.6    surfaceflinger
+ 3.3    logd
+ 3.3    android.hardwar+
+ 3.3    collect_apr
+ 3.3    com.android.sys+
+ 3.2    [sugov:3]
+ 0.0    adbd --root_sec+
+ 0.0    com.android.key+
+ scene_name:    interaction_launch
+path: /dev                                                      file:   cluster0_freq_max       value:  1BC560
+path: /dev                                                      file:   cluster0_freq_min       value:  1BC560
+path: /dev                                                      file:   cluster1_freq_max       value:  1EF1E0
+path: /dev                                                      file:   cluster1_freq_min       value:  1EF1E0
+path: /sys/class/devfreq/scene-frequency/sprd_governor          file:   scene_boost_dfs         value:  max
+scene_name:     interaction_fling
+path: /dev                                                      file:   cluster0_freq_max       value:  1BC560
+path: /dev                                                      file:   cluster0_freq_min       value:  1BC560
+scene_name:     interaction_wakeup
+path: /dev                                                      file:   cluster0_freq_max       value:  1BC560
+path: /dev                                                      file:   cluster0_freq_min       value:  1BC560
+scene_name:     benchmark
+path: /sys/class/devfreq/scene-frequency/sprd_governor          file:   backdoor                value:  1
+scene_name:     launch
+path: /dev                                                      file:   cluster0_freq_max       value:  1BC560
+path: /dev                                                      file:   cluster0_freq_min       value:  1BC560
+path: /dev                                                      file:   cluster1_freq_max       value:  1EF1E0
+path: /dev                                                      file:   cluster1_freq_min       value:  1EF1E0
+path: /sys/class/devfreq/scene-frequency/sprd_governor          file:   scene_boost_dfs         value:  max
+scene_name:     screen_rotation
+path: /sys/class/devfreq/scene-frequency/sprd_governor          file:   scene_boost_dfs         value:  max
+scene_name:     performance
+path: /sys/devices/system/cpu/cpuhotplug                        file:   cluster0_core_min_limit value:  3
+path: /dev                                                      file:   cluster0_freq_max       value:  1BC560
+path: /dev                                                      file:   cluster0_freq_min       value:  1BC560
+path: /sys/class/devfreq/scene-frequency/sprd_governor          file:   scene_boost_dfs         value:  max
+scene_name:     performance_gts
+path: /sys/devices/system/cpu/cpuhotplug                        file:   cluster0_core_min_limit value:  3
+path: /dev                                                      file:   cluster0_freq_max       value:  1BC560
+path: /dev                                                      file:   cluster0_freq_min       value:  1BC560
+path: /sys/class/devfreq/scene-frequency/sprd_governor          file:   scene_boost_dfs         value:  max
+scene_name:     performance_cts
+path: /sys/devices/system/cpu/cpuhotplug                        file:   cluster0_core_min_limit value:  3
+path: /dev                                                      file:   cluster0_freq_max       value:  1BC560
+path: /dev                                                      file:   cluster0_freq_min       value:  1BC560
+path: /sys/class/devfreq/scene-frequency/sprd_governor          file:   scene_boost_dfs         value:  max
+scene_name:     radio_nviot
+path: /sys/devices/system/cpu/cpuhotplug                        file:   cluster0_core_min_limit value:  3
+path: /dev                                                      file:   cluster0_freq_max       value:  1BC560
+path: /dev                                                      file:   cluster0_freq_min       value:  1BC560
+scene_name:     com.futuremark.pcmark.android.benchmark
+path: /dev                                                      file:   cluster0_freq_max       value:  1BC560
+path: /dev                                                      file:   cluster0_freq_min       value:  1BC560
+path: /dev                                                      file:   cluster1_freq_max       value:  1EF1E0
+path: /dev                                                      file:   cluster1_freq_min       value:  1EF1E0
+item:   LaunchBlackList
+
+appPowerSaveConfig
+name                                            optimize  alarm     wakelock  network   autolaunch     secondarylaunch     lockscreencleanup   consumertype
+com.spreadtrum.itestapp                         1         0         0         0         2              2                   2                   0
+com.comcat.activity                             1         0         0         0         2              2                   2                   0
+com.sprd.sleepwakeuptest                        1         0         0         0         2              2                   2                   0
+sprdtest.message                                1         0         0         0         2              2                   2                   0
+com.greenpoint.android.mc10086.activity         1         0         0         0         2              2                   2                   0
+com.jio.emiddleware                             1         0         0         0         2              2                   2                   0
+com.sprd.bmte.coulomb                           1         0         0         0         0              0                   2                   0
+com.tencent.mobileqq                            1         0         0         0         2              2                   0                   0
+com.tencent.mm                                  1         0         0         0         2              2                   0                   0
+
+
+
+
+

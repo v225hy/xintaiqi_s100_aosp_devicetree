@@ -1,0 +1,37 @@
+
+
+
+一、功能
+抓取gpu loading数据
+
+二、使用方法
+连接adb切换root进入shell
+adb root
+adb remount
+adb shell
+./vendor/bin/power/gpu/loading/gpu_loading -t 60
+-t 测试时间(默认为60s)以s为单位
+
+三、示例
+新的统计方法输出结果形式：
+s9863a1h10:/data # ./gpu_loading -t 5
+GPUINFO         256000000       384000000       550000000
+GPULoad         8.12%           0.38%           1.95%
+Freq            86.88%          0.97%           12.15%
+
+旧的统计方法输出结果形式
+ums312_1h10:/vendor/bin/power/gpu/loading # ./gpu_loading -t 5
+./gpu_loading -t 5
+accummulate_time is 5(s)
+polling interval is 50(ms)
+counts is 100
+384: 66         512: 0          614: 34         768: 0          800: 0
+
+384: 66.00       utilisation:0.11
+614: 34.00       utilisation:4.21
+Averag GPU Utilisation : 1.50
+
+
+
+
+
