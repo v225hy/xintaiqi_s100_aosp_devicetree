@@ -1,0 +1,16 @@
+# Recovery fstab for uws6152_1h10_go (system-as-root, Android 9)
+# <src>                                         <mnt_point>  <type>  <mnt_flags and options>             <fs_mgr_flags>
+
+/dev/block/platform/soc/soc:ap-apb/71400000.sdio/by-name/boot     /boot        emmc    defaults                                  defaults
+/dev/block/platform/soc/soc:ap-apb/71400000.sdio/by-name/system   /            ext4    ro,barrier=1                              wait
+# /vendor is mounted by the stock DT fstab; this entry only gives OTA
+# generation the partition device path (defaults => not mounted here).
+/dev/block/platform/soc/soc:ap-apb/71400000.sdio/by-name/vendor   /vendor      ext4    ro,barrier=1                              defaults
+/dev/block/platform/soc/soc:ap-apb/71400000.sdio/by-name/userdata /data        f2fs    noatime,nosuid,nodev,discard,inline_xattr,inline_data,inlinecrypt wait,check,fileencryption=aes-256-xts,reservedsize=128M,quota
+/dev/block/platform/soc/soc:ap-apb/71400000.sdio/by-name/userdata /data        ext4    discard,noatime,nosuid,nodev,nomblk_io_submit,noauto_da_alloc,inlinecrypt wait,check,fileencryption=aes-256-xts,quota
+/dev/block/platform/soc/soc:ap-apb/71400000.sdio/by-name/cache    /cache       ext4    discard,noatime,nosuid,nodev,nomblk_io_submit,noauto_da_alloc wait,check
+/devices/platform/soc/soc:aon/5fff0000.usb/musb-hdrc.*.auto/usb*      auto         vfat defaults voldmanaged=usbdisk:auto
+/devices/platform/soc/soc:ap-apb/71100000.sdio/mmc_host/mmc1/mmc1:*/block/mmcblk1      auto         vfat defaults voldmanaged=sdcard0:auto,noemulatedsd,encryptable=footer
+/dev/block/platform/soc/soc:ap-apb/71400000.sdio/by-name/prodnv   /mnt/vendor ext4 noatime,nosuid,nodev,nomblk_io_submit,noauto_da_alloc wait,check
+/dev/block/platform/soc/soc:ap-apb/71400000.sdio/by-name/customer   /mnt/customer ext4 noatime,nosuid,nodev,nomblk_io_submit,noauto_da_alloc wait,check
+/dev/block/platform/soc/soc:ap-apb/71400000.sdio/by-name/misc     /misc        emmc    defaults    defaults

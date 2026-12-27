@@ -26,6 +26,8 @@ TARGET_NO_BOOTLOADER := true
 
 # Display
 TARGET_SCREEN_DENSITY := 220
+TARGET_SCREEN_WIDTH := 480
+TARGET_SCREEN_HEIGHT := 480
 
 # Kernel
 BOARD_BOOT_HEADER_VERSION := 1
@@ -52,17 +54,29 @@ BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 BOARD_BOOTIMAGE_PARTITION_SIZE := 36700160
 BOARD_DTBOIMG_PARTITION_SIZE := 8388608
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 41943040
+# Device partition sizes (read from /sys/block/mmcblk0/mmcblk0pXX/size * 512)
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 4718592000
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+# Vendor lives on its own partition (mounted by stock DT fstab).
+# Product is kept inside system.img (/system/product): only this unit has an
+# enlarged product partition, other devices don't.
+TARGET_COPY_OUT_VENDOR := vendor
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_VENDORIMAGE_PARTITION_SIZE := 419430400
+# Only used by ota_from_target_files for stash sizing (cache.img not built)
+BOARD_CACHEIMAGE_PARTITION_SIZE := 67108864
 
 # Platform
 TARGET_BOARD_PLATFORM := ums312
 
 # Properties
+# Android 9 only knows TARGET_SYSTEM_PROP; vendor props are carried by
+# PRODUCT_PROPERTY_OVERRIDES in device.mk and split into vendor/build.prop.
+BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
-TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
-TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
 
 # Recovery
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.uws6152_1h10_go
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/recovery.fstab
 BOARD_INCLUDE_RECOVERY_DTBO := true
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
