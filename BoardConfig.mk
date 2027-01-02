@@ -63,8 +63,12 @@ BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_COPY_OUT_VENDOR := vendor
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_PARTITION_SIZE := 419430400
-# Only used by ota_from_target_files for stash sizing (cache.img not built)
+# cache_size in misc_info.txt is required by non-A/B OTA generation for stash sizing
+BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_CACHEIMAGE_PARTITION_SIZE := 67108864
+
+# Allow PRODUCT_COPY_FILES blobs to override same-named AOSP HAL modules
+BUILD_BROKEN_DUP_RULES := true
 
 # Platform
 TARGET_BOARD_PLATFORM := ums312
