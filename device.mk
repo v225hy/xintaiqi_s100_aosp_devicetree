@@ -34,7 +34,6 @@ PRODUCT_PACKAGES += \
     init.uws6152_1h10_go.rc \
     init.uws6152_1h10_go.usb.rc \
     init.recovery.uws6152_1h10_go.rc \
-    ueventd.rc \
     ueventd.uws6152_1h10_go.rc \
 
 # Soong namespaces

@@ -48,7 +48,9 @@ on init
     write /dev/stune/top-app/schedtune.init_task_load_pct 45
 
 on fs
-    ubiattach 0 ubipac
+    # ubiattach builtin was removed in Android 11; the device has no
+    # UBIFS partition in use, keep the stock call as a comment.
+    # ubiattach 0 ubipac
     # exec /sbin/resize2fs -ef /fstab.${ro.hardware}
     mount_all /vendor/etc/fstab.${ro.hardware}
 
@@ -423,7 +425,7 @@ on property:persist.vendor.eng.sprdwl=1
     insmod /lib/modules/sprdwl_ng.ko
 
 on property:persist.vendor.eng.sprdwl=0
-    rmmod /lib/modules/sprdwl_ng.ko
+    exec /system/bin/rmmod /lib/modules/sprdwl_ng.ko
 
 
 
@@ -434,7 +436,7 @@ on early-boot
     chmod 440 /proc/pmic/mem
     chmod 660 /proc/pmic/status
     chmod 660 /proc/pmic/wdtirq
-    chmod 666 root /proc/pmic/cali_lib
+    chmod 666 /proc/pmic/cali_lib
     chmod 660 /proc/pmic/ldinfo
 
     chown system root /proc/pmic/stop
@@ -575,7 +577,7 @@ on early-boot
     chown system root /sys/kernel/debug/sipc/smem
     chown system root /sys/kernel/debug/sipc/smsg
 
-     mknod /dev/input c 5 0
+     # mknod builtin was removed in Android 11; /dev/input is created by devtmpfs
      chmod 755 /dev/input
 
 
